@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creator Studio — FlipPlay</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">FlipPlay</a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="index.html" class="nav-link">Katalog</a>
+        <a href="creator-studio.html" id="creator-studio-menu" class="nav-link hidden" aria-current="page">Creator Studio</a>
+      </nav>
+      <div id="nav-auth" class="nav-auth"></div>
+    </div>
+  </header>
+
+  <main id="studio-main" class="container hidden">
+    <h1 class="page-title">Creator Studio</h1>
+    <p class="page-subtitle">Kelola daftar konten FlipPlay dan gambar thumbnail.</p>
+
+    <div id="studio-banner" class="banner hidden" role="status" aria-live="polite"></div>
+
+    <div class="studio-layout">
+      <section class="panel" aria-labelledby="list-heading">
+        <h2 id="list-heading" class="panel-heading">Daftar Konten</h2>
+        <p id="studio-list-status" class="status-text">Memuat daftar konten...</p>
+        <div class="table-scroll">
+          <table class="studio-table">
+            <thead>
+              <tr>
+                <th>Poster</th>
+                <th>Judul</th>
+                <th>Jenis</th>
+                <th>Tahun</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="studio-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="form-heading">
+        <h2 id="form-heading" class="panel-heading">Tambah konten</h2>
+
+        <form id="media-form" novalidate>
+          <div class="field">
+            <label for="title">Judul <span aria-hidden="true">*</span></label>
+            <input type="text" id="title" name="title" maxlength="255" required>
+            <span id="error-title" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="type">Jenis <span aria-hidden="true">*</span></label>
+            <select id="type" name="type" required>
+              <option value="">Pilih jenis...</option>
+              <option value="anime">Anime</option>
+              <option value="movie">Movie</option>
+              <option value="series">Series</option>
+              <option value="media">Media</option>
+            </select>
+            <span id="error-type" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="release_year">Tahun Rilis <span aria-hidden="true">*</span></label>
+            <input type="number" id="release_year" name="release_year" min="1900" max="2100" required>
+            <span id="error-release_year" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="episode_count">Jumlah Episode</label>
+            <input type="number" id="episode_count" name="episode_count" min="1">
+            <span class="field-hint">Opsional, minimal 1.</span>
+            <span id="error-episode_count" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="genre">Genre</label>
+            <input type="text" id="genre" name="genre" maxlength="100" placeholder="Action, Fantasy">
+            <span id="error-genre" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="thumbnail">Thumbnail (Poster)</label>
+            <input type="file" id="thumbnail" name="thumbnail" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+            <span class="field-hint">Opsional. JPG, JPEG, PNG, atau WEBP (maks. 10 MB).</span>
+            <span id="error-thumbnail" class="field-error" aria-live="polite"></span>
+            <div id="thumbnail-preview" class="preview-box hidden"></div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="media-submit" class="btn">Simpan</button>
+            <button type="button" id="media-cancel" class="btn btn-secondary hidden">Batal ubah</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="delete-dialog" class="confirm-dialog" aria-labelledby="delete-dialog-title">
+    <h2 id="delete-dialog-title">Konfirmasi hapus</h2>
+    <p id="delete-dialog-message"></p>
+    <div class="form-actions">
+      <button type="button" id="delete-confirm-btn" class="btn btn-danger">Hapus</button>
+      <button type="button" id="delete-cancel-btn" class="btn btn-secondary">Batal</button>
+    </div>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/creator-studio.js"></script>
+</body>
+</html>
+

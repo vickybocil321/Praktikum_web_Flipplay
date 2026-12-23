@@ -10,6 +10,8 @@ use App\Models\Media;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Facades\Storage;
+use Throwable;
 
 class MediaController extends Controller
 {
@@ -29,7 +31,23 @@ class MediaController extends Controller
 
     public function store(StoreMediaRequest $request): JsonResponse
     {
-        $media = Media::create($request->validated());
+        $data = $request->safe()->except('thumbnail');
+        $storedPath = null;
+
+        if ($request->hasFile('thumbnail')) {
+            $storedPath = $request->file('thumbnail')->store('media', 'public');
+            $data['thumbnail_path'] = $storedPath;
+        }
+
+        try {
+            $media = Media::create($data);
+        } catch (Throwable $exception) {
+            if ($storedPath) {
+                Storage::disk('public')->delete($storedPath);
+            }
+
+            throw $exception;
+        }
 
         return (new MediaResource($media))
             ->additional(['message' => 'Media berhasil ditambahkan.'])
@@ -46,7 +64,28 @@ class MediaController extends Controller
 
     public function update(UpdateMediaRequest $request, Media $media): MediaResource
     {
-        $media->update($request->validated());
+        $data = $request->safe()->except('thumbnail');
+        $oldPath = $media->thumbnail_path;
+        $newPath = null;
+
+        if ($request->hasFile('thumbnail')) {
+            $newPath = $request->file('thumbnail')->store('media', 'public');
+            $data['thumbnail_path'] = $newPath;
+        }
+
+        try {
+            $media->update($data);
+        } catch (Throwable $exception) {
+            if ($newPath) {
+                Storage::disk('public')->delete($newPath);
+            }
+
+            throw $exception;
+        }
+
+        if ($newPath && $oldPath) {
+            Storage::disk('public')->delete($oldPath);
+        }
 
         return (new MediaResource($media))
             ->additional(['message' => 'Media berhasil diperbarui.']);
@@ -54,11 +93,15 @@ class MediaController extends Controller
 
     public function destroy(Media $media): JsonResponse
     {
+        $thumbnailPath = $media->thumbnail_path;
         $media->delete();
+
+        if ($thumbnailPath) {
+            Storage::disk('public')->delete($thumbnailPath);
+        }
 
         return response()->json([
             'message' => 'Media berhasil dihapus.',
         ], 200);
     }
 }
-

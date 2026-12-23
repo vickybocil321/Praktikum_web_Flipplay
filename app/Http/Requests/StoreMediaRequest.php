@@ -19,6 +19,7 @@ class StoreMediaRequest extends FormRequest
             'release_year' => ['required', 'integer', 'min:1900', 'max:2100'],
             'episode_count' => ['nullable', 'integer', 'min:1'],
             'genre' => ['nullable', 'string', 'max:100'],
+            'thumbnail' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
         ];
     }
 
@@ -33,6 +34,9 @@ class StoreMediaRequest extends FormRequest
             'release_year.integer' => 'Tahun rilis harus berupa angka.',
             'episode_count.integer' => 'Jumlah episode harus berupa angka.',
             'episode_count.min' => 'Jumlah episode minimal 1.',
+            'thumbnail.image' => 'File thumbnail harus berupa gambar.',
+            'thumbnail.mimes' => 'Format thumbnail harus JPG, JPEG, PNG, atau WEBP.',
+            'thumbnail.max' => 'Ukuran thumbnail maksimal 10 MB.',
         ];
     }
 }

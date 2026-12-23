@@ -51,5 +51,10 @@ class DatabaseSeeder extends Seeder
         );
 
         $vicky->watchlist()->syncWithoutDetaching([$jjk->id, $soloLeveling->id]);
+
+        $this->call([
+            CreatorSeeder::class,
+            UserSeeder::class,
+        ]);
     }
 }

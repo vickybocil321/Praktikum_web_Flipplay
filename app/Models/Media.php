@@ -18,6 +18,7 @@ class Media extends Model
         'release_year',
         'episode_count',
         'genre',
+        'thumbnail_path',
     ];
 
     protected function casts(): array

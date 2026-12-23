@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog — FlipPlay</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">FlipPlay</a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="index.html" class="nav-link" aria-current="page">Katalog</a>
+        <a href="creator-studio.html" id="creator-studio-menu" class="nav-link hidden">Creator Studio</a>
+      </nav>
+      <div id="nav-auth" class="nav-auth"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="catalog-header">
+      <div>
+        <h1 class="page-title">Katalog Tontonan</h1>
+        <p id="catalog-count" class="status-text" style="margin: 0;">Memuat daftar media...</p>
+      </div>
+
+      <search>
+        <form id="search-form" class="search-form" role="search">
+          <label for="search-input" class="visually-hidden">Cari judul media</label>
+          <input
+            type="search"
+            id="search-input"
+            name="search"
+            placeholder="Cari judul..."
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+          >
+          <button type="submit" id="search-submit" class="btn btn-secondary">Cari</button>
+        </form>
+      </search>
+    </div>
+
+    <div id="catalog-status" class="banner hidden" role="status" aria-live="polite"></div>
+
+    <ul id="catalog-grid" class="shelf-grid" aria-live="polite"></ul>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/catalog.js"></script>
+</body>
+</html>
+
